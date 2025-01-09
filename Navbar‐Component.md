@@ -14,6 +14,6 @@ None. Uses the title of the document it is in automatically.
 <script
     type="module"
     src="components/navbar.js"
-    id="navbar-component"
+    data-component="navbar"
 ></script>
 ```
