@@ -18,9 +18,7 @@ link: link at the bottom of the card
 
 ```js
 <script
-  type="module"
-  src="components/card.js"
-  id="card-component"
+  data-component="card"
   data-image-path="../assets/img/card-main-page.png"
   data-title="test"
   data-description="test"
