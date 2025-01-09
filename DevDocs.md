@@ -5,6 +5,7 @@
 ### About
 
 We use a custom made component system, made by [Julian Mostbauer](https://github.com/Julian-Mostbauer)
+
 The components work are used to minimize duplicate code, which is a big part of our code.
 
 ### Usage
@@ -24,7 +25,7 @@ the component can not be placed. Props can be given to the component by given at
 
 ### Example
 
-Component: (Navbar)[]
+Component: [Navbar](https://github.com/Julian-Mostbauer/LinuxRicingGuide/wiki/Navbar%E2%80%90Component)
 ```js
 <script
     type="module"
@@ -32,5 +33,3 @@ Component: (Navbar)[]
     id="navbar-component"
 ></script>
 ```
-
-No props are required in this component.
