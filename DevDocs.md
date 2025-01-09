@@ -10,26 +10,46 @@ The components work are used to minimize duplicate code, which is a big part of 
 
 ### Usage
 
+The component script element is placed where the component will end up. It can be supplied with props in the attributes, depending on which component is being used. The component always has to marked with the "data-component" attribute. This tells it which component it is. 
+
+Components need to be loaded once per document. This can happen in two ways:
+
+1. In the component itself:
+
+This can be used when there is only one of that type of component, like in the navbar. This saved a bit of code. Example:
+
 ```js
-<script
-    type="module"
-    src="components/{component-name}.js"
-    id="{component-name}-component"
-    data-example="example data"
-></script>
+        <script
+            type="module"
+            src="components/navbar.js"
+            data-component="navbar"
+        ></script>
 ```
 
-Place the script block where the element is supposed to appear when loaded. The script always has to be of type **module**.
-The src is the js file containing the component. The id follows the scheme of "{component-name}-component" without this,
-the component can not be placed. Props can be given to the component by given attributes that start with "data-". If a required prop is missing, the component will not be build. If additional unused props are found, they will be ignored.
+2. In the header:
 
-### Example
+When there are multiple components of the same type, you can use one singular script element to load all of them. 
+This is better for most components. Example:
 
-Component: [Navbar](https://github.com/Julian-Mostbauer/LinuxRicingGuide/wiki/Navbar%E2%80%90Component)
 ```js
+<head>
+...
+<script type="module" src="components/card.js"></script>
+...
+</head>
+<body>
+...
 <script
-    type="module"
-    src="components/navbar.js"
-    id="navbar-component"
+    data-component="card"
+    data-image-path="../assets/img/card-main-page.png"
+    data-title="Test"
+    data-description="test"
+    data-link="test"
 ></script>
+...
+</body>
 ```
+
+### Props
+
+Supplied in attributes. Prefixed with "data-". Unnecessary props will be ignored, missing ones will cause the component to not render.  
