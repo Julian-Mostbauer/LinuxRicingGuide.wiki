@@ -1,25 +1,36 @@
 # DevDocs
 
-## Navbar
+## Components
 
 ### About
 
-The navbar is stored in a js file, that can be used in any html file for consistency and easier modifications.
+We use a custom made component system, made by [Julian Mostbauer](https://github.com/Julian-Mostbauer)
+The components work are used to minimize duplicate code, which is a big part of our code.
 
 ### Usage
 
-`<script src="navbar-loader.js" id="navbar-wrapper"></script>`
-
-### Effect
-
-The script will replace the script element with the navbar element. This means the script should be placed where the navbar should appear when its loaded.
-
-### Example:
-
-```html
-...    
-</head>
-    <body data-bs-theme="dark">
-        <script src="navbar-loader.js" id="navbar-wrapper"></script>
-        <div ...
+```js
+<script
+    type="module"
+    src="components/{component-name}.js"
+    id="{component-name}-component"
+    data-example="example data"
+></script>
 ```
+
+Place the script block where the element is supposed to appear when loaded. The script always has to be of type **module**.
+The src is the js file containing the component. The id follows the scheme of "{component-name}-component" without this,
+the component can not be placed. Props can be given to the component by given attributes that start with "data-". If a required prop is missing, the component will not be build. If additional unused props are found, they will be ignored.
+
+### Example
+
+Component: (Navbar)[]
+```js
+<script
+    type="module"
+    src="components/navbar.js"
+    id="navbar-component"
+></script>
+```
+
+No props are required in this component.
