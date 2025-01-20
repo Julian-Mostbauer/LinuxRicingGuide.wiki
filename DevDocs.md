@@ -52,4 +52,4 @@ This is better for most components. Example:
 
 ### Props
 
-Supplied in attributes. Prefixed with "data-". Unnecessary props will be ignored, missing ones will cause the component to not render.  
+Supplied in attributes. Prefixed with "data-". Unnecessary props or missing ones will cause the component to not render, but an error component instead. The error component informs you about what went wrong.
